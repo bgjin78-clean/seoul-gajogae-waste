@@ -475,19 +475,6 @@ def build_case_page(c):
                 {"@type": "ListItem", "position": 3, "name": c["title"], "item": url},
             ],
         },
-        {
-            "@context": "https://schema.org",
-            "@type": "Review",
-            "itemReviewed": {
-                "@type": "Service",
-                "name": f"{c['gu']} {c['service_short']}",
-                "provider": {"@type": "LocalBusiness", "name": BRAND, "telephone": PHONE},
-            },
-            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
-            "author": {"@type": "Person", "name": c["reviewer"]},
-            "reviewBody": c["review"],
-            "datePublished": c["date"],
-        },
     ]
 
     schema_tags = "\n  ".join(f'<script type="application/ld+json">{ld(s)}</script>' for s in schemas)
